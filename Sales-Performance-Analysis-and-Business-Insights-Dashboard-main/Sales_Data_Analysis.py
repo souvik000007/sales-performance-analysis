@@ -7,16 +7,19 @@
 
 # In[ ]:
 
-
+import os
 import pandas as pd
 
+# Get the directory where the Python script is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Load the core datasets
-orders = pd.read_csv('olist_orders_dataset.csv')
-items = pd.read_csv('olist_order_items_dataset.csv')
-products = pd.read_csv('olist_products_dataset.csv')
-customers = pd.read_csv('olist_customers_dataset.csv')
-payments = pd.read_csv('olist_order_payments_dataset.csv')
-translations = pd.read_csv('product_category_name_translation.csv')
+orders = pd.read_csv(os.path.join(BASE_DIR, 'olist_orders_dataset.csv'))
+items = pd.read_csv(os.path.join(BASE_DIR, 'olist_order_items_dataset.csv'))
+products = pd.read_csv(os.path.join(BASE_DIR, 'olist_products_dataset.csv'))
+customers = pd.read_csv(os.path.join(BASE_DIR, 'olist_customers_dataset.csv'))
+payments = pd.read_csv(os.path.join(BASE_DIR, 'olist_order_payments_dataset.csv'))
+translations = pd.read_csv(os.path.join(BASE_DIR, 'product_category_name_translation.csv'))
 
 
 # ## 2. Merge the DataFrames 
